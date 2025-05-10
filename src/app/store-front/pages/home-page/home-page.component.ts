@@ -1,10 +1,10 @@
-import { Component, inject, signal } from '@angular/core';
-import { ProductCardComponent } from '@products/components/product-card/product-card.component';
+import { Component, inject } from '@angular/core';
 import { ProductsService } from '@products/services/products.service';
 import { rxResource } from '@angular/core/rxjs-interop';
+import { ListProductsComponent } from '@products/components/list-products/list-products.component';
 @Component({
   selector: 'app-home-page',
-  imports: [ProductCardComponent],
+  imports: [ListProductsComponent],
   templateUrl: './home-page.component.html',
 })
 export class HomePageComponent {
@@ -12,7 +12,7 @@ export class HomePageComponent {
 
   productsResource = rxResource({
     request: () => ({}),
-    loader: ({ request }) => {
+    loader: () => {
       return this.productsService.getProducts({});
     },
   });
