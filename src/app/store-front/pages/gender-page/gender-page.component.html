@@ -2,7 +2,13 @@
   Todos los productos para {{ gender() | i18nSelect : genderMap() }}
 </h1>
 
-<list-products [products]="productsResource.value()?.products ?? []" />
+@if (productsResource.isLoading()) {
+<loader />
+}
+<!--Productos cargados-->
+@if (productsResource.hasValue()) {
+<list-products [products]="productsResource.value().products" />
+}
 
 <app-pagination
   [pages]="productsResource.value()?.pages ?? 0"

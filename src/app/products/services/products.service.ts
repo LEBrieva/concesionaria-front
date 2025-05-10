@@ -4,7 +4,7 @@ import {
   Product,
   ProductsResponse,
 } from '@products/interfaces/product.interface';
-import { Observable, tap } from 'rxjs';
+import { Observable, delay, of, tap } from 'rxjs';
 import { environment } from 'src/environments/environment';
 
 const baseUrl = environment.baseUrl;
@@ -16,9 +16,18 @@ interface Options {
 @Injectable({ providedIn: 'root' })
 export class ProductsService {
   private http = inject(HttpClient);
+  //* Ver el curso de TanStack
+  //? https://www.youtube.com/watch?v=cPt6kXpL1oE
+  private productsCache = new Map<string, ProductsResponse>();
+  private productCache = new Map<string, Product>();
 
   getProducts(options: Options): Observable<ProductsResponse> {
     const { limit = 12, offset = 0, gender = '' } = options;
+
+    const key = `${limit}-${offset}-${gender}`;
+    if (this.productsCache.has(key)) {
+      return of(this.productsCache.get(key)!);
+    }
     return this.http
       .get<ProductsResponse>(`${baseUrl}/products`, {
         params: {
@@ -27,12 +36,21 @@ export class ProductsService {
           gender,
         },
       })
-      .pipe(tap((resp) => console.log(resp)));
+      .pipe(
+        delay(2000),
+        tap((resp) => console.log(resp)),
+        tap((resp) => this.productsCache.set(key, resp))
+      );
   }
 
   getProductByIdSlug(idSlug: string): Observable<Product> {
-    return this.http
-      .get<Product>(`${baseUrl}/products/${idSlug}`)
-      .pipe(tap((resp) => console.log(resp)));
+    if (this.productCache.has(idSlug)) {
+      return of(this.productCache.get(idSlug)!);
+    }
+    return this.http.get<Product>(`${baseUrl}/products/${idSlug}`).pipe(
+      delay(2000),
+      tap((resp) => console.log(resp)),
+      tap((resp) => this.productCache.set(idSlug, resp))
+    );
   }
 }

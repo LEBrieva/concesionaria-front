@@ -4,9 +4,10 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { ListProductsComponent } from '@products/components/list-products/list-products.component';
 import { PaginationComponent } from '@shared/components/pagination/pagination.component';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { LoaderComponent } from '@shared/components/loader/loader.component';
 @Component({
   selector: 'app-home-page',
-  imports: [ListProductsComponent, PaginationComponent],
+  imports: [ListProductsComponent, PaginationComponent, LoaderComponent],
   templateUrl: './home-page.component.html',
 })
 export class HomePageComponent {

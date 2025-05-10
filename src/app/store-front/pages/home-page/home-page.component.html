@@ -1,8 +1,13 @@
 <h1 class="text-3xl font-bold font-montserrat">Todos los productos</h1>
 <h2 class="text-xl mb-5">Para todos los gustos</h2>
 
-<list-products [products]="productsResource.value()?.products ?? []" />
-
+@if (productsResource.isLoading()) {
+<loader />
+}
+<!--Productos cargados-->
+@if (productsResource.hasValue()) {
+<list-products [products]="productsResource.value().products" />
+}
 <app-pagination
   [pages]="productsResource.value()?.pages ?? 0"
   [currentPage]="paginationService.currentPage()"

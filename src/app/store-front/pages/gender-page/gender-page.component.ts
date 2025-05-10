@@ -7,10 +7,16 @@ import { map } from 'rxjs';
 import { ListProductsComponent } from '@products/components/list-products/list-products.component';
 import { PaginationComponent } from '@shared/components/pagination/pagination.component';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { LoaderComponent } from '@shared/components/loader/loader.component';
 
 @Component({
   selector: 'app-gender-page',
-  imports: [I18nSelectPipe, ListProductsComponent, PaginationComponent],
+  imports: [
+    I18nSelectPipe,
+    ListProductsComponent,
+    PaginationComponent,
+    LoaderComponent,
+  ],
   templateUrl: './gender-page.component.html',
 })
 export class GenderPageComponent {
