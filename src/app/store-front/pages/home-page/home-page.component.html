@@ -2,3 +2,8 @@
 <h2 class="text-xl mb-5">Para todos los gustos</h2>
 
 <list-products [products]="productsResource.value()?.products ?? []" />
+
+<app-pagination
+  [pages]="productsResource.value()?.pages ?? 0"
+  [currentPage]="paginationService.currentPage()"
+/>

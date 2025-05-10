@@ -1,4 +1,10 @@
 <h1 class="text-3xl font-bold font-montserrat">
   Todos los productos para {{ gender() | i18nSelect : genderMap() }}
 </h1>
+
 <list-products [products]="productsResource.value()?.products ?? []" />
+
+<app-pagination
+  [pages]="productsResource.value()?.pages ?? 0"
+  [currentPage]="paginationService.currentPage()"
+/>
