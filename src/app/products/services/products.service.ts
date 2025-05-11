@@ -61,4 +61,24 @@ export class ProductsService {
       tap((resp) => this.productCache.set(id, resp))
     );
   }
+
+  updateProduct(
+    id: string,
+    productLike: Partial<Product>
+  ): Observable<Product> {
+    return this.http
+      .patch<Product>(`${baseUrl}/products/${id}`, productLike)
+      .pipe(tap((product) => this.updateProductCache(product)));
+  }
+
+  updateProductCache(product: Product) {
+    const productId = product.id;
+    this.productCache.set(productId, product);
+
+    this.productsCache.forEach((cache) => {
+      cache.products = cache.products.map((currentProduct) =>
+        currentProduct.id === productId ? product : currentProduct
+      );
+    });
+  }
 }
