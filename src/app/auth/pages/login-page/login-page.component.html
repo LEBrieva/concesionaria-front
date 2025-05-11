@@ -48,9 +48,11 @@
 
   <button type="submit" class="btn btn-secondary">Login</button>
 
-  <p class="text-slate-700">
-    ¿No tienes cuenta?
-    <a routerLink="/auth/register" class="text-secondary">Crea una aquí</a>
+  <p class="text-slate-700 flex justify-center">
+    ¿No tienes cuenta?&nbsp;
+    <a routerLink="/auth/register" class="text-secondary underline">
+      <b>Crea una aquí</b>
+    </a>
   </p>
 </form>
 @if(hasError()) {
