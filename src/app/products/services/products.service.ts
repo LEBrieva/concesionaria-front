@@ -37,7 +37,6 @@ export class ProductsService {
         },
       })
       .pipe(
-        delay(2000),
         tap((resp) => console.log(resp)),
         tap((resp) => this.productsCache.set(key, resp))
       );
@@ -48,7 +47,6 @@ export class ProductsService {
       return of(this.productCache.get(idSlug)!);
     }
     return this.http.get<Product>(`${baseUrl}/products/${idSlug}`).pipe(
-      delay(2000),
       tap((resp) => console.log(resp)),
       tap((resp) => this.productCache.set(idSlug, resp))
     );
