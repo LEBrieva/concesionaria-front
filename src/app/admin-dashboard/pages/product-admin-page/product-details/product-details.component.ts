@@ -1,5 +1,5 @@
 import { NgClass } from '@angular/common';
-import { Component, OnInit, inject, input, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ProductCarouselComponent } from '@products/components/product-carousel/product-carousel.component';
@@ -21,6 +21,13 @@ export class ProductDetailsComponent implements OnInit {
   fb = inject(FormBuilder);
 
   productService = inject(ProductsService);
+  successfully = signal(false);
+
+  imageFileList: FileList | undefined = undefined;
+  tempImages = signal<string[]>([]);
+  imagesToCarousel = computed(() => {
+    return [...this.product().images, ...this.tempImages()];
+  });
 
   productForm = this.fb.group({
     title: ['', Validators.required],
@@ -34,8 +41,6 @@ export class ProductDetailsComponent implements OnInit {
     gender: ['men', [Validators.required, Validators.pattern(/men|women|kid|unisex/)]],
   });
   sizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
-
-  successfully = signal(false);
 
   ngOnInit(): void {
     this.setFormValue(this.product());
@@ -82,5 +87,15 @@ export class ProductDetailsComponent implements OnInit {
       this.successfully.set(false);
     }, 3000);
     return;
+  }
+
+  onFilesChanged(event: Event) {
+    const fileList = (event.target as HTMLInputElement).files;
+    this.imageFileList = fileList ?? undefined;
+
+    //? Esto me genera url que puedo ver localmente, todavía no manda el archivo al servidor
+    const imageUrls = Array.from(fileList ?? []).map((file) => URL.createObjectURL(file));
+
+    this.tempImages.set(imageUrls);
   }
 }

@@ -9,7 +9,10 @@ const baseUrl = environment.baseUrl;
 export class ProductImagePipe implements PipeTransform {
   transform(value: null | string | string[]): string {
     if (value === null) return './assets/images/no-image.png';
-    if (typeof value === 'string') return `${baseUrl}/files/product/${value}`;
+    if (typeof value === 'string') {
+      if (value.startsWith('blob:')) return value;
+      return `${baseUrl}/files/product/${value}`;
+    }
     const image = value.at(0);
     if (!image) return './assets/images/no-image.png';
     return `${baseUrl}/files/product/${image}`;
