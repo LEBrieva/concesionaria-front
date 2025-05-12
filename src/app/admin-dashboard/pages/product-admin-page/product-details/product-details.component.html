@@ -14,7 +14,9 @@
       placeholder="Título"
       class="input input-bordered w-full"
       formControlName="title"
-      [class.border-red-500]="productForm.get('title')?.errors ?? false"
+      [class.border-red-500]="
+        productForm.get('title')?.errors && productForm.get('title')?.touched ? true : false
+      "
     />
     <form-error-label [control]="productForm.get('title')!" />
 
@@ -23,7 +25,9 @@
       placeholder="Slug"
       class="input input-bordered w-full"
       formControlName="slug"
-      [class.border-red-500]="productForm.get('slug')?.errors ?? false"
+      [class.border-red-500]="
+        productForm.get('slug')?.errors && productForm.get('slug')?.touched ? true : false
+      "
     />
     <form-error-label [control]="productForm.get('slug')!" />
 
@@ -32,7 +36,11 @@
       placeholder="Descripción"
       rows="6"
       formControlName="description"
-      [class.border-red-500]="productForm.get('description')?.errors ?? false"
+      [class.border-red-500]="
+        productForm.get('description')?.errors && productForm.get('description')?.touched
+          ? true
+          : false
+      "
     ></textarea>
     <form-error-label [control]="productForm.get('description')!" />
 
@@ -45,7 +53,9 @@
           placeholder="Precio"
           class="input input-bordered w-full"
           formControlName="price"
-          [class.border-red-500]="productForm.get('price')?.errors ?? false"
+          [class.border-red-500]="
+            productForm.get('price')?.errors && productForm.get('price')?.touched ? true : false
+          "
         />
         <form-error-label [control]="productForm.get('price')!" />
       </div>
@@ -55,7 +65,9 @@
           placeholder="Inventario"
           class="input input-bordered w-full"
           formControlName="stock"
-          [class.border-red-500]="productForm.get('stock')?.errors ?? false"
+          [class.border-red-500]="
+            productForm.get('stock')?.errors && productForm.get('stock')?.touched ? true : false
+          "
         />
         <form-error-label [control]="productForm.get('stock')!" />
       </div>
@@ -67,7 +79,9 @@
       placeholder="Tags"
       class="input input-bordered w-full"
       formControlName="tags"
-      [class.border-red-500]="productForm.get('tags')?.errors ?? false"
+      [class.border-red-500]="
+        productForm.get('tags')?.errors && productForm.get('tags')?.touched ? true : false
+      "
     />
     <form-error-label [control]="productForm.get('tags')!" />
 
@@ -111,18 +125,18 @@
     <!-- Sizes -->
     <div class="grid grid-cols-6 gap-2">
       @for (size of sizes; track size) {
-      <button
-        class="btn btn-sm"
-        type="button"
-        (click)="onSizeClick(size)"
-        [ngClass]="{
-          'btn-dash': !productForm.value.sizes?.includes(size),
-          'btn-outline': productForm.value.sizes?.includes(size),
-          'btn-error': productForm.value.sizes?.includes(size)
-        }"
-      >
-        {{ size }}
-      </button>
+        <button
+          class="btn btn-sm"
+          type="button"
+          (click)="onSizeClick(size)"
+          [ngClass]="{
+            'btn-dash': !productForm.value.sizes?.includes(size),
+            'btn-outline': productForm.value.sizes?.includes(size),
+            'btn-error': productForm.value.sizes?.includes(size),
+          }"
+        >
+          {{ size }}
+        </button>
       }
     </div>
   </div>

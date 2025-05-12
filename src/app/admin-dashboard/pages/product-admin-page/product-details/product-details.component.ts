@@ -1,6 +1,7 @@
 import { NgClass } from '@angular/common';
 import { Component, OnInit, inject, input, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 import { ProductCarouselComponent } from '@products/components/product-carousel/product-carousel.component';
 import { Product } from '@products/interfaces/product.interface';
 import { ProductsService } from '@products/services/products.service';
@@ -9,35 +10,27 @@ import { FormUtils } from '@utils/form.utils';
 
 @Component({
   selector: 'product-details',
-  imports: [
-    ProductCarouselComponent,
-    ReactiveFormsModule,
-    NgClass,
-    FormErrorLabelComponent,
-  ],
+  imports: [ProductCarouselComponent, ReactiveFormsModule, NgClass, FormErrorLabelComponent],
   templateUrl: './product-details.component.html',
 })
 export class ProductDetailsComponent implements OnInit {
   product = input.required<Product>();
+
+  router = inject(Router);
+  fb = inject(FormBuilder);
+
   productService = inject(ProductsService);
 
-  fb = inject(FormBuilder);
   productForm = this.fb.group({
     title: ['', Validators.required],
     description: ['', Validators.required],
-    slug: [
-      '',
-      [Validators.required, Validators.pattern(FormUtils.slugPattern)],
-    ],
+    slug: ['', [Validators.required, Validators.pattern(FormUtils.slugPattern)]],
     price: [0, [Validators.required, Validators.min(0)]],
     stock: [0, [Validators.required, Validators.min(0)]],
     sizes: [['']],
     images: [[]],
     tags: [''],
-    gender: [
-      'men',
-      [Validators.required, Validators.pattern(/men|women|kid|unisex/)],
-    ],
+    gender: ['men', [Validators.required, Validators.pattern(/men|women|kid|unisex/)]],
   });
   sizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
 
@@ -65,6 +58,7 @@ export class ProductDetailsComponent implements OnInit {
   onSubmit() {
     const isValid = this.productForm.valid;
     this.productForm.markAllAsTouched();
+
     if (!isValid) return;
     const formValue = this.productForm.value;
     const productLike: Partial<Product> = {
@@ -75,14 +69,19 @@ export class ProductDetailsComponent implements OnInit {
           .split(',')
           .map((tag) => tag.trim()) ?? [],
     };
-    this.productService
-      .updateProduct(this.product().id, productLike)
-      .subscribe(() => {
+
+    if (this.product().id === 'new') {
+      this.productService.createProduct(productLike).subscribe((product) => {
+        this.router.navigate(['/admin/product', product.id]);
+      });
+    } else {
+      this.productService.updateProduct(this.product().id, productLike).subscribe(() => {
         this.successfully.set(true);
         setTimeout(() => {
           this.successfully.set(false);
         }, 2000);
         return;
       });
+    }
   }
 }
