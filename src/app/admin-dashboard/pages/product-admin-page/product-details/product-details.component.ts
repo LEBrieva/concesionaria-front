@@ -7,6 +7,7 @@ import { Product } from '@products/interfaces/product.interface';
 import { ProductsService } from '@products/services/products.service';
 import { FormErrorLabelComponent } from '@shared/components/form-error-label/form-error-label.component';
 import { FormUtils } from '@utils/form.utils';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'product-details',
@@ -55,7 +56,7 @@ export class ProductDetailsComponent implements OnInit {
     this.productForm.patchValue({ sizes: currentSizes });
   }
 
-  onSubmit() {
+  async onSubmit() {
     const isValid = this.productForm.valid;
     this.productForm.markAllAsTouched();
 
@@ -71,17 +72,15 @@ export class ProductDetailsComponent implements OnInit {
     };
 
     if (this.product().id === 'new') {
-      this.productService.createProduct(productLike).subscribe((product) => {
-        this.router.navigate(['/admin/product', product.id]);
-      });
+      const product = await firstValueFrom(this.productService.createProduct(productLike));
+      this.router.navigate(['/admin/product', product.id]);
     } else {
-      this.productService.updateProduct(this.product().id, productLike).subscribe(() => {
-        this.successfully.set(true);
-        setTimeout(() => {
-          this.successfully.set(false);
-        }, 2000);
-        return;
-      });
+      await firstValueFrom(this.productService.updateProduct(this.product().id, productLike));
     }
+    this.successfully.set(true);
+    setTimeout(() => {
+      this.successfully.set(false);
+    }, 3000);
+    return;
   }
 }

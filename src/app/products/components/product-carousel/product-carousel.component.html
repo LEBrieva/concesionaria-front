@@ -5,14 +5,21 @@
     <!-- Slides -->
 
     @for (image of images(); track $index) {
-
-    <div class="swiper-slide flex justify-center items-center">
-      <img
-        [src]="image | productimage"
-        alt="image"
-        class="max-w-full max-h-full object-contain rounded-lg animate-fadeIn"
-      />
-    </div>
+      <div class="swiper-slide flex justify-center items-center">
+        <img
+          [src]="image | productimage"
+          alt="image"
+          class="max-w-full max-h-full object-contain rounded-lg animate-fadeIn"
+        />
+      </div>
+    } @empty {
+      <div class="swiper-slide flex justify-center items-center">
+        <img
+          [src]="null | productimage"
+          alt="image"
+          class="max-w-full max-h-full object-contain rounded-lg animate-fadeIn"
+        />
+      </div>
     }
   </div>
   <!-- If we need pagination -->
