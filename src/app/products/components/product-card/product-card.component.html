@@ -1,24 +1,22 @@
-<div class="card bg-base-100 shadow-sm animate-fadeIn">
-  <figure>
+<div class="card bg-base-100 shadow-sm animate-fadeIn h-full flex flex-col">
+  <figure class="aspect-square overflow-hidden">
     <img
       [src]="product().images | productimage"
       [alt]="product().title"
       [routerLink]="['/product', product().id]"
-      class="cursor-pointer hover:opacity-90"
+      class="w-full h-full object-cover cursor-pointer hover:opacity-90"
     />
   </figure>
-  <div class="card-body">
+  <div class="card-body flex flex-col flex-1">
     <h2
       class="card-title font-montserrat text-accent text-lg truncate hover:underline cursor-pointer"
       [routerLink]="['/product', product().id]"
     >
       {{ product().title | titlecase }}
     </h2>
-    <p>{{ product().description | slice : 0 : 70 }}...</p>
+    <p class="flex-1">{{ product().description | slice: 0 : 70 }}...</p>
     <div class="card-actions justify-end">
-      <a class="link link-accent" [routerLink]="['/product', product().id]"
-        >Ver producto</a
-      >
+      <a class="link link-accent" [routerLink]="['/product', product().id]">Ver producto</a>
     </div>
   </div>
 </div>

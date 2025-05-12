@@ -23,12 +23,14 @@ export class ProductDetailsComponent implements OnInit {
   productService = inject(ProductsService);
   successfully = signal(false);
 
+  //* Inicialización imagenes
   imageFileList: FileList | undefined = undefined;
   tempImages = signal<string[]>([]);
   imagesToCarousel = computed(() => {
     return [...this.product().images, ...this.tempImages()];
   });
 
+  //* Inicialización formulario
   productForm = this.fb.group({
     title: ['', Validators.required],
     description: ['', Validators.required],
@@ -77,10 +79,16 @@ export class ProductDetailsComponent implements OnInit {
     };
 
     if (this.product().id === 'new') {
-      const product = await firstValueFrom(this.productService.createProduct(productLike));
-      this.router.navigate(['/admin/product', product.id]);
+      const product = await firstValueFrom(
+        this.productService.createProduct(productLike, this.imageFileList),
+      );
+      setTimeout(() => {
+        this.router.navigate(['/admin/product', product.id]);
+      }, 2000);
     } else {
-      await firstValueFrom(this.productService.updateProduct(this.product().id, productLike));
+      await firstValueFrom(
+        this.productService.updateProduct(this.product().id, productLike, this.imageFileList),
+      );
     }
     this.successfully.set(true);
     setTimeout(() => {
