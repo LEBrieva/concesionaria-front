@@ -1,0 +1,7 @@
+@if (autoResource.value(); as auto) {
+  <app-auto-details [auto]="auto" />
+} @else {
+  <div class="flex justify-center items-center h-64">
+    <span class="loading loading-spinner loading-lg"></span>
+  </div>
+}

@@ -17,9 +17,8 @@ export class ProductAdminPageComponent {
   router = inject(Router);
   productService = inject(ProductsService);
 
-  productId = toSignal(
-    this.activatedRoute.params.pipe(map((params) => params['id']))
-  );
+  //Esto es para transformar un observable a un signal
+  productId = toSignal(this.activatedRoute.params.pipe(map((params) => params['id'])));
 
   productResource = rxResource({
     request: () => ({ id: this.productId() }),

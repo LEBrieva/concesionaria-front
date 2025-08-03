@@ -1,0 +1,310 @@
+<div class="container mx-auto p-6">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold">
+      {{ isNewAuto() ? 'Nuevo Auto' : 'Editar Auto' }}
+    </h1>
+    <button 
+      type="button" 
+      class="btn btn-ghost"
+      routerLink="/admin/autos"
+    >
+      ← Volver al listado
+    </button>
+  </div>
+
+  <form [formGroup]="autoForm" (ngSubmit)="onSubmit()" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    
+    <!-- Columna izquierda: Información básica -->
+    <div class="space-y-6">
+      <div class="card bg-base-200 shadow-xl">
+        <div class="card-body">
+          <h2 class="card-title mb-4">Información Básica</h2>
+          
+          <!-- Marca -->
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text">Marca *</span>
+            </label>
+            <input 
+              type="text" 
+              formControlName="marca"
+              class="input input-bordered"
+              [class.input-error]="isFieldInvalid('marca')"
+              placeholder="Ej: Toyota, Ford, BMW"
+            />
+            @if (isFieldInvalid('marca')) {
+              <label class="label">
+                <span class="label-text-alt text-error">La marca es requerida</span>
+              </label>
+            }
+          </div>
+
+          <!-- Modelo -->
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text">Modelo *</span>
+            </label>
+            <input 
+              type="text" 
+              formControlName="modelo"
+              class="input input-bordered"
+              [class.input-error]="isFieldInvalid('modelo')"
+              placeholder="Ej: Corolla, Mustang, X3"
+            />
+            @if (isFieldInvalid('modelo')) {
+              <label class="label">
+                <span class="label-text-alt text-error">El modelo es requerido</span>
+              </label>
+            }
+          </div>
+
+          <!-- Año -->
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text">Año *</span>
+            </label>
+            <input 
+              type="number" 
+              formControlName="anio"
+              class="input input-bordered"
+              [class.input-error]="isFieldInvalid('anio')"
+              min="1900"
+              [max]="anioMaximo"
+            />
+            @if (isFieldInvalid('anio')) {
+              <label class="label">
+                <span class="label-text-alt text-error">Año inválido</span>
+              </label>
+            }
+          </div>
+
+          <!-- Color -->
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text">Color *</span>
+            </label>
+            <input 
+              type="text" 
+              formControlName="color"
+              class="input input-bordered"
+              [class.input-error]="isFieldInvalid('color')"
+              placeholder="Ej: Blanco, Negro, Rojo"
+            />
+            @if (isFieldInvalid('color')) {
+              <label class="label">
+                <span class="label-text-alt text-error">El color es requerido</span>
+              </label>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Especificaciones técnicas -->
+      <div class="card bg-base-200 shadow-xl">
+        <div class="card-body">
+          <h2 class="card-title mb-4">Especificaciones</h2>
+          
+          <!-- Transmisión -->
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text">Transmisión *</span>
+            </label>
+            <select 
+              formControlName="transmision"
+              class="select select-bordered"
+              [class.select-error]="isFieldInvalid('transmision')"
+            >
+              @for (transmision of transmisiones; track transmision) {
+                <option [value]="transmision">{{ transmision }}</option>
+              }
+            </select>
+          </div>
+
+          <!-- Combustible -->
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text">Combustible *</span>
+            </label>
+            <input 
+              type="text" 
+              formControlName="combustible"
+              class="input input-bordered"
+              [class.input-error]="isFieldInvalid('combustible')"
+              placeholder="Ej: Gasolina, Diésel, Híbrido"
+            />
+            @if (isFieldInvalid('combustible')) {
+              <label class="label">
+                <span class="label-text-alt text-error">El combustible es requerido</span>
+              </label>
+            }
+          </div>
+
+          <!-- Kilometraje -->
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text">Kilometraje *</span>
+            </label>
+            <input 
+              type="number" 
+              formControlName="kilometraje"
+              class="input input-bordered"
+              [class.input-error]="isFieldInvalid('kilometraje')"
+              min="0"
+              placeholder="0"
+            />
+            @if (isFieldInvalid('kilometraje')) {
+              <label class="label">
+                <span class="label-text-alt text-error">Kilometraje inválido</span>
+              </label>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Columna derecha: Precio, estado e imágenes -->
+    <div class="space-y-6">
+      <div class="card bg-base-200 shadow-xl">
+        <div class="card-body">
+          <h2 class="card-title mb-4">Precio y Estado</h2>
+          
+          <!-- Precio -->
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text">Precio (USD) *</span>
+            </label>
+            <input 
+              type="number" 
+              formControlName="precio"
+              class="input input-bordered"
+              [class.input-error]="isFieldInvalid('precio')"
+              min="0"
+              step="0.01"
+              placeholder="0.00"
+            />
+            @if (isFieldInvalid('precio')) {
+              <label class="label">
+                <span class="label-text-alt text-error">El precio es requerido</span>
+              </label>
+            }
+          </div>
+
+          <!-- Estado -->
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text">Estado *</span>
+            </label>
+            <select 
+              formControlName="estado"
+              class="select select-bordered"
+              [class.select-error]="isFieldInvalid('estado')"
+            >
+              @for (estado of estadosAuto; track estado) {
+                <option [value]="estado">{{ estado }}</option>
+              }
+            </select>
+          </div>
+
+          <!-- Descripción -->
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text">Descripción</span>
+            </label>
+            <textarea 
+              formControlName="descripcion"
+              class="textarea textarea-bordered h-24"
+              placeholder="Descripción opcional del auto..."
+            ></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Imágenes -->
+      <div class="card bg-base-200 shadow-xl">
+        <div class="card-body">
+          <h2 class="card-title mb-4">Imágenes</h2>
+          
+          <!-- Imágenes actuales -->
+          @if (!isNewAuto() && auto().imagenes.length > 0) {
+            <div class="mb-4">
+              <label class="label">
+                <span class="label-text">Imágenes actuales</span>
+              </label>
+              <div class="grid grid-cols-2 gap-2">
+                @for (imagen of auto().imagenes; track imagen) {
+                  <div class="relative">
+                    <img 
+                      [src]="[imagen] | autoimage" 
+                      [alt]="auto().marca + ' ' + auto().modelo"
+                      class="w-full h-24 object-cover rounded-lg"
+                    />
+                  </div>
+                }
+              </div>
+            </div>
+          }
+
+          <!-- Subir nuevas imágenes -->
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text">
+                {{ isNewAuto() ? 'Subir imágenes' : 'Agregar más imágenes' }}
+              </span>
+            </label>
+            <input 
+              type="file" 
+              class="file-input file-input-bordered" 
+              multiple 
+              accept="image/*"
+              (change)="onFileSelected($event)"
+            />
+            <label class="label">
+              <span class="label-text-alt">Selecciona una o más imágenes</span>
+            </label>
+          </div>
+
+          <!-- Preview de nuevas imágenes -->
+          @if (selectedImages().length > 0) {
+            <div class="mt-4">
+              <label class="label">
+                <span class="label-text">Nuevas imágenes seleccionadas</span>
+              </label>
+              <div class="grid grid-cols-2 gap-2">
+                @for (file of selectedImages(); track file.name) {
+                  <div class="relative">
+                    <img 
+                      [src]="file | filePreview" 
+                      [alt]="file.name"
+                      class="w-full h-24 object-cover rounded-lg"
+                    />
+                    <div class="absolute bottom-0 left-0 right-0 bg-black bg-opacity-50 text-white text-xs p-1 rounded-b-lg truncate">
+                      {{ file.name }}
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Botones de acción -->
+    <div class="lg:col-span-2 flex justify-end gap-4 mt-6">
+      <button 
+        type="button" 
+        class="btn btn-ghost"
+        routerLink="/admin/autos"
+      >
+        Cancelar
+      </button>
+      <button 
+        type="submit" 
+        class="btn btn-primary"
+        [disabled]="autoForm.invalid"
+      >
+        {{ isNewAuto() ? 'Crear Auto' : 'Actualizar Auto' }}
+      </button>
+    </div>
+  </form>
+</div>

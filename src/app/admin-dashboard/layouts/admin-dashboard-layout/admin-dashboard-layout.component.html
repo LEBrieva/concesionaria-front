@@ -11,9 +11,9 @@
           routerLink="/"
           class="text-lg md:text-2xl font-bold text-white font-montserrat cursor-pointer"
         >
-          Teslo<span class="text-blue-500"> | Shop</span>
+          Auto<span class="text-blue-500"> | Concesionaria</span>
         </h1>
-        <p class="text-slate-500 text-sm">Manage your actions and activities</p>
+        <p class="text-slate-500 text-sm">Gestiona tu inventario de autos</p>
       </div>
       <div id="profile" class="px-6 py-10">
         <p class="text-slate-500">Bienvenido,</p>
@@ -26,13 +26,13 @@
             />
           </span>
           <span class="text-sm md:text-base font-bold">
-            {{ user()?.fullName }}
+            {{ user()?.nombre }}
           </span>
         </a>
       </div>
       <div id="nav" class="w-full px-6">
         <a
-          routerLink="/admin/products"
+          routerLink="/admin/autos"
           class="w-full px-2 inline-flex space-x-2 items-center border-b border-slate-700 py-3 hover:bg-white/5 transition ease-linear duration-150"
         >
           <div>
@@ -61,7 +61,7 @@
           </div>
         </a>
         <a
-          routerLink="/admin/products"
+          routerLink="/admin/autos"
           routerLinkActive="bg-blue-800"
           class="w-full px-2 inline-flex space-x-2 items-center border-b border-slate-700 py-3 hover:bg-white/5 transition ease-linear duration-150"
         >
@@ -83,10 +83,10 @@
           </div>
           <div class="flex flex-col">
             <span class="text-lg text-slate-300 font-bold leading-5"
-              >Productos</span
+              >Autos</span
             >
             <span class="text-sm text-slate-500 hidden md:block"
-              >Listado de productos</span
+              >Gestión de inventario</span
             >
           </div>
         </a>

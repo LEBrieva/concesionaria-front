@@ -1,0 +1,29 @@
+<h1 class="text-2xl font-bold">Listado de Autos</h1>
+<h3 class="text-lg">
+  Total de autos
+  <span class="text-accent">{{ autosResource.value()?.count }}</span>
+</h3>
+<div class="divider"></div>
+
+<div class="flex gap-3 items-center h-20">
+  <app-pagination
+    [pages]="autosResource.value()?.pages ?? 0"
+    [currentPage]="paginationService.currentPage()"
+  />
+  <select
+    class="select select-bordered w-32 mx-2"
+    (change)="autosPorPagina.set(+selectPerPage.value)"
+    #selectPerPage
+  >
+    <option value="12">12</option>
+    <option value="24">24</option>
+    <option value="48">48</option>
+  </select>
+  <div class="flex flex-1"></div>
+  <button class="btn btn-primary" routerLink="/admin/auto/new">
+    Nuevo auto
+  </button>
+</div>
+
+<!--Listado-->
+<auto-table [autos]="autosResource.value()?.autos ?? []" />

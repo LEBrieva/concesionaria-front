@@ -1,26 +1,26 @@
 import { Routes } from '@angular/router';
 import { AdminDashboardLayoutComponent } from './layouts/admin-dashboard-layout/admin-dashboard-layout.component';
-import { ProductAdminPageComponent } from './pages/product-admin-page/product-admin-page.component';
-import { ProductsAdminPageComponent } from './pages/products-admin-page/products-admin-page.component';
+import { AutoAdminPageComponent } from './pages/auto-admin-page/auto-admin-page.component';
+import { AutosAdminPageComponent } from './pages/autos-admin-page/autos-admin-page.component';
 import { IsAdminGuard } from '@auth/guards/is-admin.guard';
 
 export const adminDashboardRoutes: Routes = [
   {
     path: '',
     component: AdminDashboardLayoutComponent,
-    canMatch: [IsAdminGuard],
+    // canMatch: [IsAdminGuard], // Temporalmente deshabilitado
     children: [
       {
-        path: 'products',
-        component: ProductsAdminPageComponent,
+        path: 'autos',
+        component: AutosAdminPageComponent,
       },
       {
-        path: 'product/:id',
-        component: ProductAdminPageComponent,
+        path: 'auto/:id',
+        component: AutoAdminPageComponent,
       },
       {
         path: '**',
-        redirectTo: 'products',
+        redirectTo: 'autos',
       },
     ],
   },

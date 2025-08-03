@@ -1,0 +1,87 @@
+<div class="overflow-x-auto">
+  <table class="table">
+    <!-- head -->
+    <thead>
+      <tr>
+        <th>
+          <label>
+            <input type="checkbox" class="checkbox" />
+          </label>
+        </th>
+        <th>Auto</th>
+        <th>Precio</th>
+        <th>Estado</th>
+        <th>Año</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- row -->
+      @for (auto of autos(); track auto.id) {
+      <tr>
+        <th>
+          <label>
+            <input type="checkbox" class="checkbox" />
+          </label>
+        </th>
+        <td>
+          <div class="flex items-center gap-3">
+            <div class="avatar">
+              <div class="mask mask-squircle h-12 w-12">
+                <img
+                  [src]="auto.imagenes | autoimage"
+                  [alt]="auto.marca + ' ' + auto.modelo"
+                />
+              </div>
+            </div>
+            <div>
+              <a
+                class="font-bold hover:text-accent transition-colors duration-300"
+                [routerLink]="['/admin/auto', auto.id]"
+              >
+                {{ auto.marca }} {{ auto.modelo }}
+              </a>
+              <div class="text-sm opacity-50">
+                {{ auto.ano }} • {{ auto.transmision }} • {{ auto.kilometraje | number }}km
+              </div>
+            </div>
+          </div>
+        </td>
+        <td>
+          {{ auto.precio | currency:'USD':'symbol':'1.0-0' }}
+        </td>
+        <td>
+          @switch (auto.estado) {
+            @case ('DISPONIBLE') {
+              <span class="badge badge-success">{{ auto.estado }}</span>
+            }
+            @case ('VENDIDO') {
+              <span class="badge badge-error">{{ auto.estado }}</span>
+            }
+            @case ('RESERVADO') {
+              <span class="badge badge-warning">{{ auto.estado }}</span>
+            }
+            @case ('MANTENIMIENTO') {
+              <span class="badge badge-info">{{ auto.estado }}</span>
+            }
+            @default {
+              <span class="badge badge-ghost">{{ auto.estado }}</span>
+            }
+          }
+        </td>
+        <td>
+          <span class="text-sm font-medium">{{ auto.ano }}</span>
+        </td>
+        <th>
+          <a
+            class="btn btn-ghost text-accent btn-xs"
+            [routerLink]="['/admin/auto', auto.id]"
+          >
+            Detalles
+          </a>
+        </th>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>

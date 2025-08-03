@@ -37,7 +37,6 @@ export class ProductsService {
     const { limit = 12, offset = 0, gender = '' } = options;
 
     const key = `${limit}-${offset}-${gender}`;
-    debugger;
     if (this.productsCache.has(key)) {
       return of(this.productsCache.get(key)!);
     }
