@@ -8,6 +8,52 @@ export const IsAdminGuard: CanMatchFn = async (
   segments: UrlSegment[]
 ) => {
   const authService = inject(AuthService);
-  await firstValueFrom(authService.checkStatus());
-  return authService.isAdmin();
+  const router = inject(Router);
+  
+  console.log('🛡️ IsAdminGuard executing:', {
+    currentStatus: authService.authStatus(),
+    isAdmin: authService.isAdmin(),
+    hasToken: !!authService.token()
+  });
+  
+  // Si ya está autenticado localmente, no hacer checkStatus
+  if (authService.authStatus() === 'authenticated') {
+    console.log('✅ Already authenticated locally');
+    
+    if (authService.isAdmin()) {
+      console.log('✅ Admin access granted');
+      return true;
+    } else {
+      console.log('❌ Not admin, redirecting to home');
+      router.navigate(['/']);
+      return false;
+    }
+  }
+  
+  // Solo hacer checkStatus si no está autenticado localmente
+  if (authService.authStatus() === 'checking' || authService.authStatus() === 'not-authenticated') {
+    console.log('🔍 Checking authentication status...');
+    
+    try {
+      await firstValueFrom(authService.checkStatus());
+      
+      if (authService.isAdmin()) {
+        console.log('✅ Admin verified via checkStatus');
+        return true;
+      }
+      
+      if (authService.authStatus() === 'authenticated') {
+        console.log('❌ Authenticated but not admin');
+        router.navigate(['/']);
+        return false;
+      }
+    } catch (error) {
+      console.log('❌ CheckStatus failed:', error);
+    }
+  }
+  
+  // Si llegamos aquí, redirigir al login
+  console.log('❌ Redirecting to login');
+  router.navigate(['/auth/login']);
+  return false;
 };

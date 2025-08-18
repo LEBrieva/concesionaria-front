@@ -115,6 +115,29 @@ export class AutosService {
     return this.http.get<MarcaResponse>(`${baseUrl}/autos/marcas`);
   }
 
+  // Método específico para obtener autos públicos (sin autenticación)
+  // Usado en la página pública del sitio
+  getAutosPublicos(): Observable<AutosResponse> {
+    const key = 'autos-publicos';
+    
+    if (this.autosCache.has(key)) {
+      return of(this.autosCache.get(key)!);
+    }
+
+    return this.http
+      .get<{message: string; total: number; autos: Auto[]}>(`${baseUrl}/publico/autos`)
+      .pipe(
+        // Transformar la respuesta del backend al formato esperado por el frontend
+        map(backendResponse => ({
+          autos: backendResponse.autos,
+          count: backendResponse.total,
+          pages: Math.ceil(backendResponse.total / 12) // Asumiendo 12 por página para cálculo simple
+        })),
+        tap((resp) => console.log('Autos públicos response:', resp)),
+        tap((resp) => this.autosCache.set(key, resp))
+      );
+  }
+
   updateAutoCache(auto: Auto, updateAllCache = true) {
     const autoId = auto.id;
     this.autoCache.set(autoId, auto);

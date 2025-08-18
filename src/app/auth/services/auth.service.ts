@@ -63,15 +63,31 @@ export class AuthService {
   }
 
   checkStatus(): Observable<boolean> {
-    const token = localStorage.getItem('token');
+    const token = this._token() || localStorage.getItem('token');
+    console.log('🔍 CheckStatus called:', {
+      hasSignalToken: !!this._token(),
+      hasLocalStorageToken: !!localStorage.getItem('token'),
+      finalToken: token ? `${token.substring(0, 20)}...` : 'No token'
+    });
+    
     if (!token) {
+      console.log('❌ No token found, logging out');
       this.logout();
       return of(false);
     }
 
+    // Asegurar que el signal esté sincronizado con localStorage
+    if (token && !this._token()) {
+      console.log('🔄 Syncing token from localStorage to signal');
+      this._token.set(token);
+    }
+
     return this.http.get<AuthResponse>(`${baseUrl}/auth/check-status`).pipe(
       map((response) => this.handleAuthSuccess(response)),
-      catchError((error: any) => this.handleAuthError(error))
+      catchError((error: any) => {
+        console.log('❌ CheckStatus error:', error);
+        return this.handleAuthError(error);
+      })
     );
   }
 
@@ -83,6 +99,12 @@ export class AuthService {
   }
 
   private handleAuthSuccess(response: AuthResponse): boolean {
+    console.log('✅ Auth Success:', {
+      user: response.user?.nombre,
+      role: response.user?.rol,
+      tokenPreview: response.token ? `${response.token.substring(0, 20)}...` : 'No token'
+    });
+    
     this._authStatus.set('authenticated');
     this._user.set(response.user);
     this._token.set(response.token);

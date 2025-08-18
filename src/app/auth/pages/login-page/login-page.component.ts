@@ -33,7 +33,13 @@ export class LoginPageComponent {
     const { email = '', password = '' } = this.loginForm.value;
     this.authService.login(email!, password!).subscribe((isAuthenticated) => {
       if (isAuthenticated) {
-        this.router.navigateByUrl('/');
+        // Si es admin, redirigir al panel de administración
+        if (this.authService.isAdmin()) {
+          this.router.navigateByUrl('/admin');
+        } else {
+          // Si no es admin, redirigir al frontend público
+          this.router.navigateByUrl('/');
+        }
         return;
       }
       this.hasError.set(true);

@@ -1,14 +1,16 @@
-<h1 class="text-3xl font-bold font-montserrat">Todos los productos</h1>
-<h2 class="text-xl mb-5">Para todos los gustos</h2>
+<h1 class="text-3xl font-bold font-montserrat">Concesionaria de Autos</h1>
+<h2 class="text-xl mb-5">Encuentra el auto de tus sueños</h2>
 
-@if (productsResource.isLoading()) {
+@if (autosResource.isLoading()) {
 <loader />
 }
-<!--Productos cargados-->
-@if (productsResource.hasValue()) {
-<list-products [products]="productsResource.value().products" />
+<!--Autos cargados-->
+@if (autosResource.hasValue()) {
+<auto-table [autos]="autosResource.value().autos" />
 }
-<app-pagination
-  [pages]="productsResource.value()?.pages ?? 0"
-  [currentPage]="paginationService.currentPage()"
-/>
+
+@if (autosResource.hasValue() && autosResource.value().autos.length === 0) {
+<div class="text-center py-8">
+  <p class="text-lg text-gray-600">No hay autos disponibles en este momento.</p>
+</div>
+}

@@ -1,25 +1,22 @@
 import { Component, inject } from '@angular/core';
-import { ProductsService } from '@products/services/products.service';
+import { AutosService } from '../../../autos/services/autos.service';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { ListProductsComponent } from '@products/components/list-products/list-products.component';
-import { PaginationComponent } from '@shared/components/pagination/pagination.component';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
-import { LoaderComponent } from '@shared/components/loader/loader.component';
+import { AutoTableComponent } from '../../../autos/components/auto-table/auto-table.component';
+import { LoaderComponent } from '../../../shared/components/loader/loader.component';
+
 @Component({
   selector: 'app-home-page',
-  imports: [ListProductsComponent, PaginationComponent, LoaderComponent],
+  standalone: true,
+  imports: [AutoTableComponent, LoaderComponent],
   templateUrl: './home-page.component.html',
 })
 export class HomePageComponent {
-  productsService = inject(ProductsService);
-  paginationService = inject(PaginationService);
+  autosService = inject(AutosService);
 
-  productsResource = rxResource({
-    request: () => ({ page: this.paginationService.currentPage() }),
-    loader: ({ request }) => {
-      return this.productsService.getProducts({
-        offset: (request.page - 1) * 12,
-      });
+  autosResource = rxResource({
+    loader: () => {
+      // Usar el método público que no requiere autenticación
+      return this.autosService.getAutosPublicos();
     },
   });
 }
